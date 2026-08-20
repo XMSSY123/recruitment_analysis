@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>招聘市场数据分析报告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', sans-serif; background: #f5f5f5; padding: 20px; }
+        h1 { text-align: center; margin-bottom: 20px; color: #333; }
+        
+        /* 标签栏 */
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; justify-content: center; }
+        .tab-btn { padding: 10px 20px; border: none; background: #fff; cursor: pointer; 
+                   border-radius: 6px; font-size: 14px; color: #666; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                   transition: all 0.2s; }
+        .tab-btn:hover { background: #e6f7ff; color: #1890ff; }
+        .tab-btn.active { background: #1890ff; color: #fff; }
+        
+        /* 图表展示区 */
+        .chart-container { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+                           padding: 10px; height: 650px; }
+        iframe { width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+    <h1>招聘市场数据分析报告</h1>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('01_city_bar')">城市分布</button>
+        <button class="tab-btn" onclick="switchTab('02_industry_bar')">行业分布</button>
+        <button class="tab-btn" onclick="switchTab('03_education_pie')">学历要求</button>
+        <button class="tab-btn" onclick="switchTab('04_company_type_pie')">公司性质</button>
+        <button class="tab-btn" onclick="switchTab('05_experience_bar')">经验要求</button>
+        <button class="tab-btn" onclick="switchTab('06_city_salary_bar')">城市薪资</button>
+        <button class="tab-btn" onclick="switchTab('07_edu_salary_bar')">学历薪资</button>
+        <button class="tab-btn" onclick="switchTab('08_exp_salary_line')">经验薪资</button>
+        <button class="tab-btn" onclick="switchTab('09_scale_salary_bar')">规模薪资</button>
+        <button class="tab-btn" onclick="switchTab('10_1_数据分析_skills')">数据分析技能</button>
+        <button class="tab-btn" onclick="switchTab('10_2_运营_skills')">运营技能</button>
+        <button class="tab-btn" onclick="switchTab('10_3_开发_skills')">开发技能</button>
+        <button class="tab-btn" onclick="switchTab('10_4_销售_skills')">销售技能</button>
+        <button class="tab-btn" onclick="switchTab('11_city_industry_heatmap')">城市行业热力图</button>
+    </div>
+    
+    <!-- 图表展示区，用iframe加载图表HTML -->
+    <div class="chart-container">
+        <iframe id="chart-frame" src="static/figures/01_city_bar.html"></iframe>
+    </div>
+    
+    <script>
+    // 切换标签页，同时切换iframe里的图表
+    function switchTab(chartName) {
+        document.getElementById('chart-frame').src = 'static/figures/' + chartName + '.html';
+        // 更新标签的样式
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+    </script>
+</body>
+</html>

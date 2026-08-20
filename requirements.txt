@@ -1,0 +1,10 @@
+pandas
+numpy
+re
+pyecharts
+flask
+pymysql
+scikit-learn
+openpyxl
+requests
+fake-useragent
